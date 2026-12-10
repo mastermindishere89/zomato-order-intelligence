@@ -1,0 +1,7 @@
+{
+ "model": "(a) LR default",
+ "threshold": 0.13,
+ "cost_fn_inr": 120,
+ "cost_fp_inr": 15,
+ "chosen_on": "training out-of-fold probabilities (stratified 5-fold, seed 42)"
+}
