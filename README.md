@@ -2,7 +2,7 @@
 
 One repository for the whole system: data audit (Part A), ETA / cancellation-risk / neural models (Part B), segmentation, anomalies and recommender (Part C), support assistant (Part D), serving and responsible AI (Part E). All data is synthetic.
 
-Stack: Python 3.12, versions pinned in `requirements.txt` (list grows as each Part is added).
+Stack: Python 3.12, CPU only; exact versions pinned in `requirements.txt`.
 
 ## Reproduce (run from the repository root)
 
@@ -10,6 +10,7 @@ Stack: Python 3.12, versions pinned in `requirements.txt` (list grows as each Pa
 |---|---|---|
 | 1 | `python data/generate_data.py` | `orders.csv rows: 12400 \| unique order_id: 12000 \| duplicates: 400` |
 | 2 | `PYTHONPATH=. python scripts/partA_clean_and_audit.py` | `All cleaning assertions passed. Cleaned row count: 11960` |
+| 3 | `PYTHONPATH=. python scripts/partB_eta.py` (~3 min) | `FINAL Lasso test RMSE=4.912 MAE=3.540 R2=0.8891 ... MEETS 30% target` |
 
 ## Data dictionary — orders.csv (raw, deliberately dirty)
 

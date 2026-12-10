@@ -1,0 +1,15 @@
+run_id,model,data_version,params_json,cv_rmse_mean,cv_rmse_std,val_rmse,test_rmse,test_mae,test_r2,notes
+R01,LinearRegression,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,{},4.7815,0.1399,4.7767,,,,
+R02,KNN,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""k"": 5}",7.3517,0.2044,7.3517,,,,default-ish k
+R03,KNN,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""k"": 15}",7.1056,0.2337,7.0168,,,,k chosen by CV
+R04,Ridge,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 1.5199110829529332}",4.7815,0.1402,4.7762,,,,
+R05,Lasso,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.008111308307896872}",4.7799,0.1415,4.7716,,,,
+R06,ElasticNet,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.002848035868435802, ""l1_ratio"": 0.8}",4.7808,0.141,4.7739,,,,
+R07,RandomForest,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""n_estimators"": 200, ""min_samples_leaf"": 5}",5.2951,0.1368,5.2594,,,,
+R08,XGBoost,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""n_estimators"": 154, ""learning_rate"": 0.05, ""max_depth"": 4}",4.9632,0.1413,4.9827,,,,n_estimators from early stopping on ETA validation split
+R09,XGBoost-grid,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""learning_rate"": 0.03, ""max_depth"": 3, ""n_estimators"": 600}",4.9144,0.1328,4.9522,,,,"GridSearchCV 8 configs, rank 1"
+R10,XGBoost-grid,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""learning_rate"": 0.1, ""max_depth"": 3, ""n_estimators"": 300}",4.9421,0.1372,4.97,,,,"GridSearchCV 8 configs, rank 2"
+R11,RandomForest-random,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 3, ""n_estimators"": 167}",5.2663,0.1455,5.2016,,,,"RandomizedSearchCV 20 configs, rank 1"
+R12,RandomForest-random,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""max_depth"": 12, ""max_features"": 0.7, ""min_samples_leaf"": 5, ""n_estimators"": 183}",5.2732,0.1404,5.2133,,,,"RandomizedSearchCV 20 configs, rank 2"
+R13,RandomForest-random,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""max_depth"": 12, ""max_features"": 1.0, ""min_samples_leaf"": 4, ""n_estimators"": 180}",5.2893,0.1343,5.24,,,,"RandomizedSearchCV 20 configs, rank 3"
+FINAL,Lasso,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.008111308307896872}",4.7799,0.1415,4.7716,4.9118,3.5399,0.8891,chosen as lowest cv_rmse (R05); refit on full train; test evaluated once
