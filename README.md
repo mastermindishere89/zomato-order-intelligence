@@ -13,6 +13,7 @@ Stack: Python 3.12, CPU only; exact versions pinned in `requirements.txt`.
 | 3 | `PYTHONPATH=. python scripts/partB_eta.py` (~3 min) | `FINAL Lasso test RMSE=4.912 MAE=3.540 R2=0.8891 ... MEETS 30% target` |
 | 4 | `PYTHONPATH=. python scripts/partB_cancel.py` | `Saved models/cancel_pipeline.joblib ((a) LR default, ...) and models/cancel_threshold.json (threshold 0.13)` |
 | 5 | `PYTHONPATH=. python scripts/partB_neural.py` | `Checkpoint reload assertion passed ... Wrote reports/partB_neural_challenger.md` |
+| 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `User 1: [71, 58, 56, 46, 6]` ... `Wrote reports/partC_customer_intelligence.md` |
 
 ## Data dictionary — orders.csv (raw, deliberately dirty)
 
