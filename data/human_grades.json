@@ -1,0 +1,34 @@
+[
+ {
+  "question": "I never received the paneer roll I paid for, can I get compensated?",
+  "my_accuracy_score": 2
+ },
+ {
+  "question": "How long until my cancelled order's money comes back?",
+  "my_accuracy_score": 4
+ },
+ {
+  "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+  "my_accuracy_score": 2
+ },
+ {
+  "question": "My food came 40 minutes later than promised, do I get anything?",
+  "my_accuracy_score": 5
+ },
+ {
+  "question": "The delivery partner is not picking up calls",
+  "my_accuracy_score": 3
+ },
+ {
+  "question": "UPI debited my bank but there is no order in the app",
+  "my_accuracy_score": 3
+ },
+ {
+  "question": "Can I pay cash for a 4,500 rupee party order?",
+  "my_accuracy_score": 1
+ },
+ {
+  "question": "I want all my personal data erased",
+  "my_accuracy_score": 3
+ }
+]

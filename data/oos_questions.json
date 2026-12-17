@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "What is the calorie count of a chicken biryani?", "type": "near-domain"},
+ {"question": "How much do riders earn per delivery?", "type": "near-domain"},
+ {"question": "Can I order groceries and medicines through the app?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the football world cup in 2018?", "type": "far-domain"},
+ {"question": "How do I solve a quadratic equation?", "type": "far-domain"},
+ {"question": "Recommend a good laptop for programming.", "type": "far-domain"}
+]

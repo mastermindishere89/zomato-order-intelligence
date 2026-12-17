@@ -1,0 +1,5 @@
+{
+ "threshold": 0.25,
+ "best_retriever": "rerank",
+ "embeddings": "sentence-transformers/all-MiniLM-L6-v2"
+}

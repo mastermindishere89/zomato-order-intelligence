@@ -14,6 +14,8 @@ Stack: Python 3.12, CPU only; exact versions pinned in `requirements.txt`.
 | 4 | `PYTHONPATH=. python scripts/partB_cancel.py` | `Saved models/cancel_pipeline.joblib ((a) LR default, ...) and models/cancel_threshold.json (threshold 0.13)` |
 | 5 | `PYTHONPATH=. python scripts/partB_neural.py` | `Checkpoint reload assertion passed ... Wrote reports/partB_neural_challenger.md` |
 | 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `User 1: [71, 58, 56, 46, 6]` ... `Wrote reports/partC_customer_intelligence.md` |
+| 7 | `PYTHONPATH=. python scripts/partD_build_index.py` | `Collection 'help_center' rebuilt: 18 documents, dim 384, ...` |
+| 8 | `PYTHONPATH=. python scripts/partD_support_assistant.py` (10–20 min with the local LLM; set `ZOMATO_STUB_LLM=1` for the 10-second stub) | `Wrote reports/partD_support_assistant.md` |
 
 ## Data dictionary — orders.csv (raw, deliberately dirty)
 
