@@ -3,6 +3,8 @@
 build_features is the first step of every saved pipeline, wrapped as
 FunctionTransformer(build_features, kw_args={"freq_counts": freq_counts}).
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -12,6 +14,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 SEED = 42
+ROOT = Path(__file__).resolve().parents[1]   # repo root, so imports work from any directory
 _REST = None
 
 # raw input columns the model is allowed to see (see leakage register)
@@ -29,7 +32,7 @@ DIST_LABELS = ["short", "medium", "long"]
 def _restaurants():
     global _REST
     if _REST is None:
-        _REST = pd.read_csv("data/restaurants.csv")
+        _REST = pd.read_csv(ROOT / "data" / "restaurants.csv")
     return _REST
 
 
