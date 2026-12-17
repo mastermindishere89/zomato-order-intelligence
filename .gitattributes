@@ -1,0 +1,5 @@
+# Keep line endings stable across Windows and Linux so file hashes
+# (data_version in experiments/experiment_log.csv) do not change on checkout.
+* text=auto eol=lf
+*.joblib binary
+*.pt binary
