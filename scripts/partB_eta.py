@@ -12,13 +12,13 @@ import pandas as pd
 from scipy.stats import loguniform, randint
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.inspection import permutation_importance
-from sklearn.linear_model import ElasticNetCV, LassoCV, LinearRegression, RidgeCV
+from sklearn.linear_model import ElasticNet, ElasticNetCV, Lasso, LassoCV, LinearRegression, Ridge, RidgeCV
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, KFold, RandomizedSearchCV, cross_validate
 from sklearn.neighbors import KNeighborsRegressor
 from xgboost import XGBRegressor
 
-from src.features import (CATEGORICAL, NUMERIC, SEED, eta_validation_split, freq_counts_from,
+from src.features import (CATEGORICAL, NUMERIC, RAW_INPUTS, SEED, eta_validation_split, freq_counts_from,
                           make_pipeline)
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -172,7 +172,6 @@ rf_test_r2 = r2_score(y_te, rf_full.predict(test))
 rf_names = rf["pre"].get_feature_names_out()
 imp = pd.Series(rf["model"].feature_importances_, index=rf_names).sort_values(ascending=False).head(5)
 perm = permutation_importance(rf, eval_, y_eval, n_repeats=5, random_state=SEED, scoring="neg_root_mean_squared_error")
-from src.features import RAW_INPUTS
 perm_s = pd.Series(perm.importances_mean, index=eval_.columns).loc[RAW_INPUTS].sort_values(ascending=False).head(5)
 
 pre_x = make_pipeline(None, fc, False)[:-1].fit(etr)
@@ -200,10 +199,10 @@ R += ["## 5. Tree ensembles", "",
 log_run("R01", "LinearRegression", {}, lambda: make_pipeline(LinearRegression(), fc, True))
 log_run("R02", "KNN", {"k": 5}, lambda: make_pipeline(KNeighborsRegressor(5), fc, True), "default-ish k")
 log_run("R03", "KNN", {"k": best_k}, lambda: make_pipeline(KNeighborsRegressor(best_k), fc, True), "k chosen by CV")
-log_run("R04", "Ridge", {"alpha": a_r}, lambda: make_pipeline(__import__("sklearn.linear_model", fromlist=["Ridge"]).Ridge(alpha=a_r), fc, True))
-log_run("R05", "Lasso", {"alpha": a_l}, lambda: make_pipeline(__import__("sklearn.linear_model", fromlist=["Lasso"]).Lasso(alpha=a_l, max_iter=20000), fc, True))
+log_run("R04", "Ridge", {"alpha": a_r}, lambda: make_pipeline(Ridge(alpha=a_r), fc, True))
+log_run("R05", "Lasso", {"alpha": a_l}, lambda: make_pipeline(Lasso(alpha=a_l, max_iter=20000), fc, True))
 log_run("R06", "ElasticNet", {"alpha": a_e, "l1_ratio": l1_e},
-        lambda: make_pipeline(__import__("sklearn.linear_model", fromlist=["ElasticNet"]).ElasticNet(alpha=a_e, l1_ratio=l1_e, max_iter=20000), fc, True))
+        lambda: make_pipeline(ElasticNet(alpha=a_e, l1_ratio=l1_e, max_iter=20000), fc, True))
 log_run("R07", "RandomForest", {"n_estimators": 200, "min_samples_leaf": 5},
         lambda: make_pipeline(RandomForestRegressor(n_estimators=200, min_samples_leaf=5, random_state=SEED, n_jobs=-1), fc, False))
 xgb_p = {"n_estimators": best_iter + 1, "learning_rate": 0.05, "max_depth": 4}
@@ -240,9 +239,9 @@ best = logdf.loc[logdf.cv_rmse_mean.idxmin()]
 best_params = json.loads(best.params_json)
 model_map = {"LinearRegression": (lambda p: LinearRegression(), True),
              "KNN": (lambda p: KNeighborsRegressor(p["k"]), True),
-             "Ridge": (lambda p: __import__("sklearn.linear_model", fromlist=["Ridge"]).Ridge(**p), True),
-             "Lasso": (lambda p: __import__("sklearn.linear_model", fromlist=["Lasso"]).Lasso(**p, max_iter=20000), True),
-             "ElasticNet": (lambda p: __import__("sklearn.linear_model", fromlist=["ElasticNet"]).ElasticNet(**p, max_iter=20000), True),
+             "Ridge": (lambda p: Ridge(**p), True),
+             "Lasso": (lambda p: Lasso(**p, max_iter=20000), True),
+             "ElasticNet": (lambda p: ElasticNet(**p, max_iter=20000), True),
              "RandomForest": (lambda p: RandomForestRegressor(**p, random_state=SEED, n_jobs=-1), False),
              "RandomForest-random": (lambda p: RandomForestRegressor(**p, random_state=SEED, n_jobs=-1), False),
              "XGBoost": (lambda p: XGBRegressor(**p, random_state=SEED, n_jobs=-1), False),
