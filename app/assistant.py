@@ -10,17 +10,22 @@ import json
 import os
 import re
 
+from pathlib import Path
+
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")   # harmless on Windows
 
 LABELS = ["delivery_delay", "refund", "wrong_item", "payment_failure", "food_quality", "account"]
 REFUSAL = "I don't have information about that. Please contact support."
 LLM_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
 EMB_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 CE_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-CHROMA_DIR = "chroma_store"
+CHROMA_DIR = str(ROOT / "chroma_store")
 COLLECTION = "help_center"
 RRF_K = 60
-SIM_THRESHOLD_FILE = "models/rag_threshold.json"
+SIM_THRESHOLD_FILE = str(ROOT / "models" / "rag_threshold.json")
 
 _llm = None          # (tokenizer, model) or "stub"
 _emb = None          # ("st", model) or ("tfidf", vectorizer)
@@ -33,7 +38,7 @@ def tokens(text):
 
 # ---------------------------------------------------------------- corpus
 def load_corpus():
-    docs = json.load(open("data/help_center.json", encoding="utf-8"))
+    docs = json.load(open(ROOT / "data" / "help_center.json", encoding="utf-8"))
     return [d["doc_id"] for d in docs], [f'{d["doc_id"]}: {d["text"]}' for d in docs], {d["doc_id"]: d["text"] for d in docs}
 
 
@@ -250,7 +255,7 @@ def answer(question, threshold=None, retriever=None, top_k=2, col=None):
         return {"answer": REFUSAL, "refused": True, "sources": [], "top_similarity": top_sim, "context": ""}
     hits = [i for i, _ in RETRIEVERS[retriever](question, top_k, col=col)] or [i for i, _ in dense(question, top_k, col)]
     context = "\n".join(DOC_STRINGS[DOC_IDS.index(i)] for i in hits)
-    prompt = open("prompts/rag_answer.txt", encoding="utf-8").read().replace("{context}", context).replace("{question}", question)
+    prompt = open(ROOT / "prompts" / "rag_answer.txt", encoding="utf-8").read().replace("{context}", context).replace("{question}", question)
     out = generate(prompt, max_new_tokens=80)
     if out is None:                         # stub: top retrieved policy text verbatim
         out = f"According to {hits[0]}: {DOC_TEXT[hits[0]]}"
@@ -277,7 +282,7 @@ def _stub_judge(question, reference, context, ans):
 
 
 def judge(question, reference, context, ans):
-    rubric = open("prompts/judge_rubric.txt", encoding="utf-8").read()
+    rubric = open(ROOT / "prompts" / "judge_rubric.txt", encoding="utf-8").read()
     prompt = (rubric.replace("{question}", question).replace("{reference}", reference)
               .replace("{context}", context or "(none)").replace("{answer}", ans))
     raw = generate(prompt, max_new_tokens=200)
