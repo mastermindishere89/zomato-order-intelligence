@@ -23,7 +23,7 @@ Install once: `pip install -r requirements.txt` (Python 3.12, CPU only).
 | 11 | `PYTHONPATH=. python scripts/partE_report.py` | `Wrote reports/partE_serving_and_responsible_ai.md` |
 | 12 | `PYTHONPATH=. python scripts/make_verification_log.py` | `api_checks exit 0; gates pass exit 0; gates fail exit 1` |
 
-Steps 3–12 depend on the files written by earlier steps, so run them in order.
+Steps 3–12 depend on the files written by earlier steps, so run them in order — or run everything with one command: `PYTHONPATH=. python scripts/run_all.py` (add `--skip-llm` for the fast stub). Unit checks for the shared feature code: `PYTHONPATH=. python tests/test_build_features.py`.
 
 ## Free-path choices
 
